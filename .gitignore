@@ -1,0 +1,36 @@
+# secrets / credentials (never commit)
+.env
+.env.*
+*.env
+secrets.toml
+**/secrets.toml
+.streamlit/secrets.toml
+.kaggle/
+kaggle.json
+access_token
+*.pem
+*.key
+
+# raw data and personal photos (large, licensed, or private)
+data/
+real_photos/
+solar image/
+*.zip
+
+# tool / editor / python junk
+.claude/
+.claude-flow/
+.swarm/
+**/.claude-flow/
+**/.swarm/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.vscode/
+.DS_Store
+
+# Kaggle download leftovers
+models/__huggingface_repos__.json
+
+# NOTE: models/*.pth and models/panel.pt are small (about 40 MB total) and ARE committed so friends can run the app.

@@ -1,0 +1,13 @@
+torch
+torchvision
+timm
+ultralytics
+grad-cam
+streamlit
+streamlit-folium
+folium
+reportlab
+pyyaml
+pillow
+numpy
+pandas

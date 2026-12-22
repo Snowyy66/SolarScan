@@ -1,0 +1,18 @@
+# All decision logic lives here. Edit values, no code change needed.
+# loss_lo..loss_hi = ESTIMATED share of a panel's output lost (percent), shown as a range in the app.
+# basis says where the range comes from: "cited" = anchored on a paper, "assumed" = our own estimate (say so in the thesis).
+conditions:
+  clean:             {loss_lo: 0,  loss_hi: 0,   severity: low,    basis: "no defect",
+                      advice: "No action needed."}
+  dusty:             {loss_lo: 5,  loss_hi: 25,  severity: medium, basis: "cited: soiling can cut output up to ~50% (patent EP4720946A2); typical range assumed",
+                      advice: "Clean the panel (water + soft brush, early morning)."}
+  bird_drop:         {loss_lo: 10, loss_hi: 35,  severity: medium, basis: "assumed: a shaded cell limits its whole bypass-diode string (about 1/3 of a 60-cell panel); no measured data found",
+                      advice: "Clean soon; droppings cause hotspots from partial shading."}
+  snow_covered:      {loss_lo: 60, loss_hi: 100, severity: medium, basis: "assumed: output falls roughly with the covered area",
+                      advice: "Clear snow gently; do not scrape the glass."}
+  electrical_damage: {loss_lo: 30, loss_hi: 70,  severity: high,   basis: "assumed: a failed bypass diode or string switches off about 1/3 or more of the panel",
+                      advice: "Inspect wiring and diodes with a technician."}
+  physical_damage:   {loss_lo: 5,  loss_hi: 40,  severity: high,   basis: "cited: cell cracks typically 1-15% loss (literature); broken glass is higher, upper bound assumed",
+                      advice: "Cracked or broken glass: replace the panel. Do not just clean."}
+
+review_below_confidence: 0.60   # below this, flag "needs human review"
